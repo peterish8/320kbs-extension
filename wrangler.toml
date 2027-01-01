@@ -6,7 +6,3 @@ workers_dev = true
 
 [observability]
 enabled = true
-
-# JioSaavn gives no radio songs to requests from outside India, so the Worker runs near Mumbai.
-[placement]
-region = "aws:ap-south-1"
