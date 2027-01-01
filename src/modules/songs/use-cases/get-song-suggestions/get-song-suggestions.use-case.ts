@@ -40,7 +40,8 @@ export class GetSongSuggestionsUseCase implements IUseCase<GetSongSuggestionsArg
 
     return (
       Object.values(suggestions)
-        .map((element) => element && createSongPayload(element.song))
+        // A reply can hold an error message in place of songs: skip anything without one.
+        .map((element) => element?.song && createSongPayload(element.song))
         .filter(Boolean)
         .slice(0, limit) || []
     )
